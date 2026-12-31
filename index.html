@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Shreya, 2 January</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#12070E',
+            velvet: '#1E0B16',
+            bougainvillea: '#E11D74',
+            neonrose: '#FF3D9A',
+            petal: '#FFB3D9',
+            blush: '#FFE4F0',
+            champagne: '#F6D399',
+            ivory: '#FFF9F5'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #12070E;
+      color: #FFF9F5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animated Twilight Bougainvillea Aurora Backdrop */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 55% at 15% 15%, rgba(225, 29, 116, 0.28) 0%, transparent 62%),
+        radial-gradient(ellipse 58% 50% at 85% 25%, rgba(246, 211, 153, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 60% at 50% 85%, rgba(168, 24, 102, 0.26) 0%, transparent 65%),
+        linear-gradient(180deg, #12070E 0%, #1D0A16 48%, #140710 100%);
+    }
+
+    /* Three.js WebGL 3D Canvas */
+    #bg3d {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Frosted Luxury Glass */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 245, 250, 0.08) 0%, rgba(255, 228, 240, 0.03) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 179, 217, 0.18);
+      box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Shimmering Gradient Headline */
+    @keyframes textShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .shimmer-name {
+      background: linear-gradient(110deg, #FFB3D9 0%, #FF3D9A 35%, #F6D399 68%, #FFB3D9 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShimmer 5.5s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal Choreography */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px) scale(0.985);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* 3D Coverflow Stage */
+    .coverflow-stage {
+      perspective: 1300px;
+      position: relative;
+      height: 390px;
+    }
+    @media (min-width: 640px) {
+      .coverflow-stage {
+        height: 450px;
+      }
+    }
+    .cf-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 82%;
+      max-width: 440px;
+      aspect-ratio: 4 / 3;
+      border-radius: 1.75rem;
+      overflow: hidden;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, filter 0.65s ease, box-shadow 0.65s ease;
+      cursor: pointer;
+      border: 1px solid rgba(255, 179, 217, 0.28);
+      background: #1E0B16;
+    }
+
+    /* 3D Flip Holographic Bloom Cards */
+    .bloom-card {
+      perspective: 1100px;
+    }
+    .bloom-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .bloom-card.is-open .bloom-card-inner {
+      transform: rotateY(180deg);
+    }
+    .bloom-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+    .bloom-back {
+      transform: rotateY(180deg);
+    }
+
+    /* 3D Wax-Sealed Envelope */
+    .env-scene {
+      perspective: 1200px;
+    }
+    .env-flap-tri {
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.34, 1.2, 0.64, 1);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    .env-is-open .env-flap-tri {
+      transform: rotateX(175deg);
+    }
+    .letter-sheet {
+      transition: max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    /* Vinyl + Tonearm */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spinning {
+      animation: spinSlow 8.5s linear infinite;
+    }
+    .tonearm {
+      transform-origin: 85% 14%;
+      transform: rotate(-22deg);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tonearm.is-playing {
+      transform: rotate(3deg);
+    }
+
+    /* Candle Flame Flicker */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      40% { transform: scale(1.09, 0.94) rotate(2.5deg); opacity: 1; }
+      75% { transform: scale(0.94, 1.07) rotate(-1deg); opacity: 0.9; }
+    }
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: flicker 0.82s ease-in-out infinite;
+    }
+    .candle-flame.delay-1 { animation-delay: 0.2s; }
+    .candle-flame.delay-2 { animation-delay: 0.42s; }
+
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.8; }
+      100% { transform: translateY(-34px) scale(1.7); opacity: 0; }
+    }
+    .smoke-wisp {
+      animation: smokeRise 1.7s ease-out forwards;
+    }
+
+    @keyframes scrollFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.65; }
+      50% { transform: translateY(7px); opacity: 1; }
+    }
+    .scroll-cue {
+      animation: scrollFloat 2.1s ease-in-out infinite;
+    }
+
+    /* Luxury Gift Wrap Unwrap Animation */
+    .gift-wrap-half {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      background-color: #2B0D1E;
+      background-image: repeating-linear-gradient(
+        135deg,
+        rgba(255, 61, 154, 0.14) 0px,
+        rgba(255, 61, 154, 0.14) 14px,
+        rgba(246, 211, 153, 0.05) 14px,
+        rgba(246, 211, 153, 0.05) 28px
+      );
+    }
+    .gift-unwrapped .gift-half-left {
+      transform: translateX(-105%) rotate(-3deg);
+      opacity: 0;
+    }
+    .gift-unwrapped .gift-half-right {
+      transform: translateX(105%) rotate(3deg);
+      opacity: 0;
+    }
+    .gift-unwrapped .gift-ribbon-overlay {
+      transform: scale(1.22);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .gift-ribbon-overlay {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-bougainvillea/40 selection:text-ivory">
+  <!-- Ambient Twilight Aurora + 3D WebGL Bougainvillea Universe -->
+  <div class="aurora-bg" aria-hidden="true"></div>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+
+  <main class="relative z-10">
+    <!-- 1. CINEMATIC HERO (ZERO TOP BAR, ZERO OPEN LETTER AT TOP) -->
+    <section class="min-h-[92vh] flex flex-col items-center justify-center px-4 sm:px-6 py-12 text-center">
+      <div class="max-w-3xl mx-auto w-full">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card text-[11px] font-medium tracking-[0.26em] uppercase text-champagne">
+          <span class="w-1.5 h-1.5 rounded-full bg-neonrose animate-pulse"></span>
+          <span>02 · January · Bougainvillea Night</span>
+        </div>
+
+        <h1 class="mt-7 font-serif text-5xl sm:text-7xl md:text-8xl font-semibold tracking-tight leading-[1.02] text-ivory">
+          Happy Birthday,<br />
+          <span class="italic shimmer-name font-semibold">Shreya</span>
+        </h1>
+
+        <p class="font-hand text-3xl sm:text-4xl text-petal/95 mt-4">
+          my sweetest Kismish
+        </p>
+
+        <p class="mt-5 text-sm sm:text-base text-blush/75 max-w-lg mx-auto leading-relaxed font-light">
+          Under a sky of floating bougainvillea petals and golden lights, a little corner of the internet crafted just to celebrate your brightest day.
+        </p>
+
+        <!-- Frosted Countdown Glass Console -->
+        <div class="mt-9 max-w-md mx-auto rounded-3xl glass-card p-5">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <span id="countdownLabel" class="text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne/90">Countdown to 2 Jan</span>
+            <button id="toggleBdayModeBtn" type="button" class="text-[11px] font-medium px-3 py-1 rounded-full bg-bougainvillea/25 hover:bg-bougainvillea/45 text-petal border border-neonrose/40 transition active:scale-95">
+              Preview Midnight ✨
+            </button>
+          </div>
+
+          <div id="countdownGrid" class="grid grid-cols-4 gap-2.5">
+            <div class="rounded-2xl bg-midnight/55 border border-petal/15 py-3">
+              <div id="cdDays" class="font-serif text-3xl sm:text-4xl font-bold text-ivory leading-none">00</div>
+              <div class="text-[10px] uppercase tracking-widest text-petal/65 mt-1.5">Days</div>
+            </div>
+            <div class="rounded-2xl bg-midnight/55 border border-petal/15 py-3">
+              <div id="cdHours" class="font-serif text-3xl sm:text-4xl font-bold text-ivory leading-none">00</div>
+              <div class="text-[10px] uppercase tracking-widest text-petal/65 mt-1.5">Hours</div>
+            </div>
+            <div class="rounded-2xl bg-midnight/55 border border-petal/15 py-3">
+              <div id="cdMins" class="font-serif text-3xl sm:text-4xl font-bold text-ivory leading-none">00</div>
+              <div class="text-[10px] uppercase tracking-widest text-petal/65 mt-1.5">Mins</div>
+            </div>
+            <div class="rounded-2xl bg-midnight/55 border border-petal/15 py-3">
+              <div id="cdSecs" class="font-serif text-3xl sm:text-4xl font-bold text-neonrose leading-none">00</div>
+              <div class="text-[10px] uppercase tracking-widest text-petal/65 mt-1.5">Secs</div>
+            </div>
+          </div>
+
+          <div id="bdayBanner" class="hidden py-3">
+            <p class="font-serif italic text-3xl shimmer-name font-semibold">It's finally 2nd January! 🌸</p>
+            <p class="text-xs sm:text-sm text-blush/80 mt-1">Happy Birthday, Kismish! May this whole year glow for you.</p>
+          </div>
+        </div>
+
+        <!-- Subtle Scroll Cue -->
+        <div class="mt-10 flex flex-col items-center gap-2 text-petal/60 scroll-cue">
+          <span class="text-[10px] uppercase tracking-[0.25em]">Scroll to begin</span>
+          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. NEXT-LEVEL 3D COVERFLOW MEMORY DECK -->
+    <section id="gallery" class="reveal max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="text-center max-w-xl mx-auto mb-6">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-champagne">Interactive 3D Deck</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ivory mt-2">
+          Moments in <span class="italic text-neonrose">Bloom</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-blush/70 mt-2">
+          Swipe or tap the cards to glide through the 3D gallery, and tap the center card to zoom in.
+        </p>
+      </div>
+
+      <!-- 3D Coverflow Stage -->
+      <div id="coverflowStage" class="coverflow-stage select-none">
+        <!-- Cards injected by JS -->
+      </div>
+
+      <!-- Active Caption + Controls -->
+      <div class="mt-2 text-center max-w-lg mx-auto">
+        <span id="cfTag" class="text-[11px] uppercase tracking-[0.2em] text-champagne font-medium"></span>
+        <h3 id="cfTitle" class="font-serif italic text-2xl sm:text-3xl text-ivory mt-1"></h3>
+        <p id="cfNote" class="text-xs sm:text-sm text-blush/75 mt-1.5 leading-relaxed"></p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button id="cfPrevBtn" type="button" aria-label="Previous memory" class="w-11 h-11 rounded-full glass-card hover:bg-bougainvillea/30 text-ivory flex items-center justify-center transition active:scale-95">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+
+          <div id="cfDots" class="flex items-center gap-2 px-2"></div>
+
+          <button id="cfNextBtn" type="button" aria-label="Next memory" class="w-11 h-11 rounded-full glass-card hover:bg-bougainvillea/30 text-ivory flex items-center justify-center transition active:scale-95">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE 3D BLOOM CARDS -->
+    <section id="blooms" class="reveal max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-champagne">Tap Each Petal</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ivory mt-2">
+          Six Reasons You're <span class="italic text-neonrose">Rare</span>
+        </h2>
+
+        <div class="mt-4 inline-flex items-center gap-3 px-4 py-2 rounded-full glass-card text-xs text-blush/85">
+          <span>Blossoms unlocked: <strong id="bloomCount" class="text-champagne">0</strong> / 6</span>
+          <div class="w-20 h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div id="bloomBar" class="h-full w-0 rounded-full bg-gradient-to-r from-neonrose to-champagne transition-all duration-500"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="bloomGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 6 Interactive 3D Flip Cards -->
+      </div>
+
+      <div id="allBloomsBanner" class="hidden mt-8 rounded-3xl glass-card border-neonrose/40 px-6 py-6 text-center">
+        <p class="font-hand text-3xl text-champagne">Every single petal bloomed for you, Kismish! 🌸</p>
+        <p class="text-xs sm:text-sm text-blush/80 mt-1">Honestly, even a hundred cards wouldn't be enough. Happy birthday, Shreya!</p>
+      </div>
+    </section>
+
+    <!-- 4. WAX-SEALED LETTER (MOVED DOWN AS REQUESTED) -->
+    <section id="song" class="reveal max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="text-center mb-9">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-champagne">Made Just For You</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ivory mt-2">
+          A Song Written For <span class="italic text-neonrose">Shreya</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-blush/70 mt-2 max-w-md mx-auto">
+          Not just for a birthday. A full song made only for you, Kismish.
+        </p>
+      </div>
+
+      <div class="rounded-[2rem] glass-card p-6 sm:p-9 shadow-2xl">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <!-- Vinyl Sleeve + Peeking Disc + Tonearm -->
+          <div class="relative shrink-0 w-48 h-36 flex items-center">
+            <div id="vinylDisc" class="absolute right-1 w-32 h-32 rounded-full bg-gradient-to-tr from-[#0B0408] via-[#2B1220] to-[#0B0408] shadow-2xl flex items-center justify-center border border-petal/25">
+              <div class="w-24 h-24 rounded-full border border-white/10 flex items-center justify-center">
+                <div class="w-16 h-16 rounded-full border border-white/10 flex items-center justify-center">
+                  <div class="w-11 h-11 rounded-full bg-gradient-to-br from-neonrose to-bougainvillea flex items-center justify-center border-2 border-champagne/70">
+                    <span class="w-2.5 h-2.5 rounded-full bg-midnight"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 w-32 h-32 rounded-2xl overflow-hidden shadow-xl border border-petal/35 bg-velvet">
+              <img
+                src="./assets/song-cover.jpg"
+                alt="Personalized song cover art"
+                class="w-full h-full object-cover object-top"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight/85 to-transparent px-2.5 py-1.5">
+                <span class="font-hand text-base text-champagne">For Kismish</span>
+              </div>
+            </div>
+
+            <svg id="tonearm" class="tonearm absolute -top-2 -right-2 w-12 h-24 z-20 pointer-events-none" viewBox="0 0 48 84" fill="none" aria-hidden="true">
+              <circle cx="38" cy="12" r="6" fill="#F6D399" stroke="#12070E" stroke-width="2"/>
+              <path d="M38 14 L24 56 L17 65" stroke="#F6D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="12" y="62" width="8" height="10" rx="2" transform="rotate(24 12 62)" fill="#FF3D9A"/>
+            </svg>
+          </div>
+
+          <!-- Audio Controls + Live Frequency Visualizer -->
+          <div class="flex-1 w-full text-center md:text-left">
+            <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-champagne font-semibold">
+              <span id="songStatusDot" class="w-2 h-2 rounded-full bg-petal/40"></span>
+              <span id="songBadge">Original Song For Kismish</span>
+            </div>
+
+            <h3 id="trackTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-ivory mt-1">
+              O Shreya
+            </h3>
+            <p id="trackSubtitle" class="text-xs sm:text-sm text-petal/75">
+              Written & dedicated only to Shreya
+            </p>
+
+            <!-- Real-time Canvas Audio Visualizer -->
+            <div class="mt-4 h-14 w-full rounded-xl bg-midnight/60 border border-petal/15 px-3 py-2 flex items-center">
+              <canvas id="visualizerCanvas" class="w-full h-full"></canvas>
+            </div>
+
+            <!-- Seek / Progress Bar -->
+            <div class="mt-3">
+              <div id="progressTrack" class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden cursor-pointer">
+                <div id="audioProgress" class="h-full w-0 rounded-full bg-gradient-to-r from-bougainvillea via-neonrose to-champagne transition-all duration-200"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-petal/65 mt-1.5 font-mono">
+                <span id="audioElapsed">0:00</span>
+                <span id="audioDuration">3:31</span>
+              </div>
+            </div>
+
+            <!-- Play Controls + Custom Song Upload -->
+            <div class="mt-4 flex flex-wrap items-center justify-center md:justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <button id="restartSongBtn" type="button" aria-label="Restart song" class="p-2.5 rounded-full glass-card hover:bg-bougainvillea/30 text-ivory transition active:scale-95">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                </button>
+                <button id="playPauseBtn" type="button" aria-label="Play or pause song" class="w-12 h-12 rounded-full bg-gradient-to-r from-bougainvillea to-neonrose hover:brightness-110 text-white flex items-center justify-center shadow-lg shadow-neonrose/35 transition active:scale-95">
+                  <i id="playPauseIcon" data-lucide="play" class="w-5 h-5 ml-0.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <audio id="customAudioEl" src="./assets/o-shreya.mp3" class="hidden" preload="metadata"></audio>
+      </div>
+    </section>
+
+
+    <!-- 4B. 9:16 GIFT-WRAPPED VIDEO EDIT SECTION -->
+    <section id="video" class="reveal max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="text-center mb-9">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-champagne">Unwrap Your Surprise</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ivory mt-2">
+          A Little Edit For <span class="italic text-neonrose">Kismish</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-blush/70 mt-2 max-w-md mx-auto">
+          Tap the gift ribbon to unwrap and watch the video I edited for you.
+        </p>
+      </div>
+
+      <div class="max-w-[330px] sm:max-w-[360px] mx-auto">
+        <div id="giftBoxFrame" class="relative rounded-[2rem] p-3 glass-card shadow-2xl">
+          <div class="relative rounded-[1.5rem] overflow-hidden bg-midnight border border-petal/25 aspect-[9/16]">
+
+            <!-- LUXURY GIFT WRAP COVER (Splits open on tap!) -->
+            <div id="videoCover" class="absolute inset-0 z-20 cursor-pointer overflow-hidden">
+              <!-- Left & Right Wrapping Paper Halves -->
+              <div class="gift-wrap-half gift-half-left absolute inset-y-0 left-0 w-1/2 border-r border-champagne/25"></div>
+              <div class="gift-wrap-half gift-half-right absolute inset-y-0 right-0 w-1/2 border-l border-champagne/25"></div>
+
+              <!-- Silk Ribbons, Bow & Gift Tag Overlay -->
+              <div class="gift-ribbon-overlay absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                <!-- Vertical Satin Ribbon -->
+                <div class="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-9 bg-gradient-to-r from-[#C89648] via-[#F6D399] to-[#C89648] shadow-lg opacity-95"></div>
+                <!-- Horizontal Satin Ribbon -->
+                <div class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 bg-gradient-to-b from-[#C89648] via-[#F6D399] to-[#C89648] shadow-lg opacity-95"></div>
+
+                <!-- Center Sculpted Bow & Tap Button -->
+                <button id="openVideoCoverBtn" type="button" aria-label="Unwrap gift video" class="relative z-10 group flex flex-col items-center focus:outline-none">
+                  <div class="relative w-24 h-24 rounded-full bg-gradient-to-br from-neonrose via-bougainvillea to-[#7A0B3E] border-2 border-champagne shadow-2xl shadow-neonrose/50 flex items-center justify-center transition transform group-hover:scale-105 active:scale-95">
+                    <span class="absolute -inset-2.5 rounded-full border border-champagne/45 animate-ping opacity-40"></span>
+                    <!-- Bow SVG -->
+                    <svg class="w-12 h-12 text-champagne drop-shadow" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                      <path d="M24 23 C18 12, 8 11, 8 19 C8 25, 16 26, 24 24 Z" fill="currentColor" fill-opacity="0.92"/>
+                      <path d="M24 23 C30 12, 40 11, 40 19 C40 25, 32 26, 24 24 Z" fill="currentColor" fill-opacity="0.92"/>
+                      <path d="M22 25 L13 38 L19 36 L24 26 Z" fill="currentColor" fill-opacity="0.85"/>
+                      <path d="M26 25 L35 38 L29 36 L24 26 Z" fill="currentColor" fill-opacity="0.85"/>
+                      <circle cx="24" cy="23.5" r="4.5" fill="#FFF9F5"/>
+                    </svg>
+                  </div>
+
+                  <!-- Cute Hanging Gift Tag -->
+                  <div class="mt-5 px-5 py-2.5 rounded-2xl bg-midnight/85 backdrop-blur-md border border-champagne/50 shadow-xl">
+                    <p class="font-hand text-2xl text-champagne leading-none">For Kismish 🎁</p>
+                    <p class="text-[10px] uppercase tracking-[0.22em] text-blush/85 mt-1.5">Tap to Unwrap</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- REVEALED 9:16 VERTICAL VIDEO STAGE -->
+            <div id="videoStage" class="relative w-full h-full bg-black flex items-center justify-center">
+              <video id="customVideoEl" src="./assets/kismish-edit.mp4" class="w-full h-full object-cover bg-black" playsinline preload="metadata" controls></video>
+
+              <button id="playVideoBtn" type="button" aria-label="Play video" class="absolute z-10 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-bougainvillea to-neonrose hover:brightness-110 text-white text-sm font-medium shadow-2xl shadow-neonrose/50 transition active:scale-95">
+                <i id="videoPlayIcon" data-lucide="play" class="w-4 h-4"></i>
+                <span id="videoPlayLabel">Play Video</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Re-Wrap Option -->
+        <div class="mt-4 text-center">
+          <button id="closeVideoCoverBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full glass-card hover:bg-bougainvillea/25 text-xs text-petal transition">
+            <i data-lucide="gift" class="w-3.5 h-3.5 text-champagne"></i>
+            <span>Wrap Gift Again</span>
+          </button>
+          <p id="videoStatusText" class="text-xs text-petal/70 mt-1">Tap the golden bow to unwrap your 9:16 edit</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CANDLELIT BIRTHDAY CAKE & WISH SKY -->
+    <section id="wish" class="reveal max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="rounded-[2rem] glass-card p-7 sm:p-11 text-center">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-champagne">Midnight Ritual</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ivory mt-2">
+          Make a Wish, <span class="italic text-neonrose">Kismish</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-blush/75 mt-2 max-w-md mx-auto">
+          Close your eyes for a second and tap the candlelit cake to blow out the flames.
+        </p>
+
+        <!-- Glowing Twilight Cake SVG -->
+        <div class="mt-7 flex justify-center">
+          <button id="cakeTapArea" type="button" aria-label="Blow out birthday candles" class="focus:outline-none cursor-pointer transition transform hover:scale-[1.03] active:scale-95">
+            <svg width="260" height="225" viewBox="0 0 260 225" fill="none" xmlns="http://www.w3.org/2000/svg" class="max-w-full h-auto">
+              <defs>
+                <radialGradient id="candleHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#F6D399" stop-opacity="0.55"/>
+                  <stop offset="60%" stop-color="#FF3D9A" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#12070E" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- Glowing Candle Aura -->
+              <ellipse id="flameGlow" cx="130" cy="48" rx="85" ry="44" fill="url(#candleHalo)"/>
+              <!-- Plate -->
+              <ellipse cx="130" cy="196" rx="88" ry="13" fill="#2A1220" stroke="#F6D399" stroke-opacity="0.45" stroke-width="1.8"/>
+
+              <!-- Bottom Tier -->
+              <rect x="58" y="136" width="144" height="56" rx="15" fill="#3B152A" stroke="#FFB3D9" stroke-opacity="0.4" stroke-width="1.8"/>
+              <path d="M58 148 C70 160, 83 140, 95 152 C108 164, 120 142, 133 153 C145 164, 158 142, 170 152 C182 162, 192 148, 202 148 L202 136 C202 130, 196 127, 189 127 L71 127 C64 127, 58 130, 58 136 Z" fill="#FFE4F0"/>
+
+              <!-- Top Tier -->
+              <rect x="82" y="92" width="96" height="45" rx="13" fill="#521B3A" stroke="#FFB3D9" stroke-opacity="0.5" stroke-width="1.8"/>
+              <path d="M82 103 C92 113, 104 98, 116 107 C129 116, 141 98, 153 107 C163 114, 171 103, 178 103 L178 94 C178 89, 173 86, 166 86 L94 86 C87 86, 82 89, 82 94 Z" fill="#FFF9F5"/>
+
+              <!-- Bougainvillea Petals & Gold Pearls -->
+              <circle cx="96" cy="136" r="5.5" fill="#FF3D9A"/>
+              <circle cx="103" cy="139" r="4" fill="#E11D74"/>
+              <circle cx="164" cy="136" r="5.5" fill="#FF3D9A"/>
+              <circle cx="157" cy="139" r="4" fill="#E11D74"/>
+              <circle cx="130" cy="169" r="5.5" fill="#FF3D9A"/>
+              <circle cx="122" cy="166" r="3" fill="#F6D399"/>
+              <circle cx="138" cy="166" r="3" fill="#F6D399"/>
+
+              <!-- Candles -->
+              <rect x="102" y="55" width="8" height="33" rx="3" fill="#FFF9F5" stroke="#FF3D9A" stroke-width="1.4"/>
+              <rect x="126" y="48" width="8" height="40" rx="3" fill="#FFF9F5" stroke="#F6D399" stroke-width="1.4"/>
+              <rect x="150" y="55" width="8" height="33" rx="3" fill="#FFF9F5" stroke="#FF3D9A" stroke-width="1.4"/>
+
+              <!-- Wicks -->
+              <line x1="106" y1="55" x2="106" y2="50" stroke="#F6D399" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="130" y1="48" x2="130" y2="43" stroke="#F6D399" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="154" y1="55" x2="154" y2="50" stroke="#F6D399" stroke-width="1.5" stroke-linecap="round"/>
+
+              <!-- Flames -->
+              <g id="flamesGroup">
+                <g class="candle-flame">
+                  <path d="M106 30 C111 37, 112 45, 106 50 C100 45, 101 37, 106 30 Z" fill="#FFB300"/>
+                  <path d="M106 36 C109 40, 109 46, 106 49 C103 46, 103 40, 106 36 Z" fill="#FFF9C4"/>
+                </g>
+                <g class="candle-flame delay-1">
+                  <path d="M130 22 C136 30, 136 38, 130 43 C124 38, 124 30, 130 22 Z" fill="#FFB300"/>
+                  <path d="M130 29 C133 34, 133 39, 130 42 C127 39, 127 34, 130 29 Z" fill="#FFF9C4"/>
+                </g>
+                <g class="candle-flame delay-2">
+                  <path d="M154 30 C159 37, 160 45, 154 50 C148 45, 149 37, 154 30 Z" fill="#FFB300"/>
+                  <path d="M154 36 C157 40, 157 46, 154 49 C151 46, 151 40, 154 36 Z" fill="#FFF9C4"/>
+                </g>
+              </g>
+
+              <!-- Smoke -->
+              <g id="smokeGroup" class="hidden">
+                <path class="smoke-wisp" d="M106 46 Q101 35 107 26" stroke="#FFB3D9" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path class="smoke-wisp" d="M130 39 Q135 27 129 17" stroke="#F6D399" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path class="smoke-wisp" d="M154 46 Q159 35 153 26" stroke="#FFB3D9" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </g>
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-4">
+          <button id="blowCandlesBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-bougainvillea to-neonrose hover:brightness-110 text-white text-sm font-medium shadow-lg shadow-neonrose/30 transition active:scale-95">
+            <i data-lucide="wind" class="w-4 h-4"></i>
+            <span id="blowBtnLabel">Blow Out the Candles</span>
+          </button>
+        </div>
+
+        <div id="wishMessage" class="hidden mt-6 rounded-2xl bg-bougainvillea/15 border border-neonrose/35 px-5 py-4 max-w-md mx-auto">
+          <p class="font-hand text-3xl text-champagne">Wish sent into the night sky ✨</p>
+          <p class="text-xs sm:text-sm text-blush/85 mt-1">May every single wish you just made come true in the prettiest way, Shreya.</p>
+        </div>
+
+        <!-- Wish Jar Form -->
+        <div class="mt-8 pt-6 border-t border-petal/15 max-w-md mx-auto">
+          <p class="font-serif italic text-xl text-ivory">Release a 2027 wish into the petals</p>
+          <form id="wishForm" class="mt-3 flex flex-col sm:flex-row gap-2">
+            <input
+              id="wishInput"
+              type="text"
+              maxlength="120"
+              placeholder="Write a tiny wish..."
+              class="flex-1 px-4 py-2.5 rounded-full bg-midnight/60 border border-petal/25 text-sm text-ivory placeholder:text-petal/45 focus:outline-none focus:border-neonrose"
+            />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-champagne hover:bg-[#FCE2B4] text-midnight text-xs sm:text-sm font-semibold transition active:scale-95 shrink-0">
+              Release ✨
+            </button>
+          </form>
+          <div id="releasedWishList" class="mt-3 flex flex-wrap justify-center gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GRAND FINALE (VERY LAST): PERSONALIZED SONG STUDIO FOR CHOHTU -->
+    <section id="letter" class="reveal max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-24">
+      <div class="text-center mb-9">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-champagne">The Final Note</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ivory mt-2">
+          A Letter Sealed For <span class="italic text-neonrose">Kismish</span>
+        </h2>
+      </div>
+
+      <div id="envelopeScene" class="env-scene relative rounded-[2rem] glass-card overflow-hidden">
+        <!-- Envelope Flap Header -->
+        <div class="relative bg-gradient-to-b from-bougainvillea/25 to-velvet/70 pt-10 pb-9 px-6 text-center border-b border-petal/15 overflow-hidden">
+          <div class="env-flap-tri pointer-events-none absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-neonrose/25 to-bougainvillea/10"></div>
+
+          <div class="relative z-10 flex flex-col items-center">
+            <button id="toggleEnvelopeBtn" type="button" aria-expanded="false" class="group relative w-16 h-16 rounded-full bg-gradient-to-br from-neonrose via-bougainvillea to-[#7A0B3E] text-ivory shadow-xl shadow-neonrose/35 flex items-center justify-center transition transform hover:scale-105 active:scale-95">
+              <span class="font-serif italic text-2xl font-bold">S</span>
+              <span class="absolute inset-1.5 rounded-full border border-champagne/45"></span>
+            </button>
+
+            <button id="openLetterCta" type="button" class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-bougainvillea hover:bg-neonrose text-white text-xs sm:text-sm font-medium shadow-lg shadow-bougainvillea/30 transition active:scale-95">
+              <i data-lucide="mail-open" class="w-4 h-4"></i>
+              <span id="openLetterCtaText">Open Your Letter</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Illuminated Parchment Letter -->
+        <div id="letterContent" class="letter-sheet max-h-0 opacity-0 overflow-hidden">
+          <div class="bg-[#FFF9F5] text-[#2B1820] px-6 sm:px-11 py-9 sm:py-11">
+            <div class="flex items-center justify-between text-xs text-[#7A5463] border-b border-[#F3C6D9] pb-3 mb-6">
+              <span class="uppercase tracking-[0.18em] font-medium">2 January · Personal Note</span>
+              <span class="font-hand text-xl text-bougainvillea">For Shreya</span>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-base text-[#351F28] leading-relaxed">
+              <p class="font-serif italic text-2xl sm:text-3xl text-[#2B1820]">Happiesttt Birthdayyy kismish 🐀🎀!!</p>
+              <p>
+                First of all I hope aaj ka din aapke liye bohot zyada special ho aur I genuinely wish ki aapke life mein hamesha khushiyan aaye, aap jo bhi chaho woh sab aapko mile and all your little wishes come true. I hope this year brings you so many beautiful moments, new memories and reasons to smile. Aur honestly I just want you to know ki aap bohot special ho. Kabhi kabhi shayad aapko khud bhi realise nahi hota hoga, but you really do make things better just by being yourself. So chotu please kabhi apni woh smile ko mt bhulna and hamesha aise hi rehna. I hope aapke life mein woh saari happiness mile jo aap deserve karti ho 👾✌️
+              </p>
+              <p>
+                Thank you for all the little moments aur vo random conversations and memories. Bas apna khayal rakhna, zyada overthink mat karna and enjoy your day properly. Once again happieeeest birthdayyy classical dancer ⛄✌️!! Lots and lots of loveee 🫀🎀✌️
+              </p>
+              <p>
+                Aurrrr one more thinggg, I actually made a little website for youuu 😭🎀 It has all these little things that remind me of you, like your favourite flower and other tiny details that make you, well, YOU. I also made a song for youuuu because I wanted to do something a little more special than just sending a birthday kaaaaaa paragraph 😷 I wanted to make something that you could look at and listen to, aur ofc thoda smile krpao 😛
+              </p>
+              <p>
+                I know these might seem like small things, but I genuinely put thought into them because I wanted your birthday to have something made especially for you, nd I hope when you go through the website or listen to the song you realise how much thought went into making them. You deserve to feel special not just on your birthday, but every single day. And I really hope these little surprises make you as happy as I wanted them to ✌️🫶
+              </p>
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-[#F3C6D9] flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-[#7A5463]">Always rooting for you,</p>
+                <p class="font-hand text-4xl text-bougainvillea mt-0.5">Ashish ✨</p>
+              </div>
+              <button id="closeLetterBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FCE4EC] hover:bg-[#F8BBD0] text-xs font-medium text-[#6B4A57] transition">
+                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                <span>Fold Letter</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MINIMAL FOOTER -->
+  <footer class="relative z-10 border-t border-petal/15 bg-midnight/70 py-9 px-4 text-center">
+    <p class="font-serif italic text-2xl text-ivory">Happy Birthday, Shreya</p>
+    <p class="font-hand text-2xl text-neonrose mt-0.5">always keep blooming, Kismish 🌸</p>
+    <p class="text-[11px] uppercase tracking-[0.22em] text-petal/50 mt-2">2 January · Crafted with love by Ashish</p>
+  </footer>
+
+  <!-- FULLSCREEN MEMORY MODAL -->
+  <div id="memoryModal" class="hidden fixed inset-0 z-50 bg-midnight/85 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-lg rounded-3xl glass-card p-4 sm:p-5">
+      <button id="closeModalBtn" type="button" aria-label="Close preview" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-velvet text-ivory hover:bg-bougainvillea border border-petal/40 shadow-lg flex items-center justify-center transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="overflow-hidden rounded-2xl aspect-[4/3] bg-midnight">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="mt-4 text-center px-2">
+        <span id="modalTag" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne"></span>
+        <h3 id="modalTitle" class="font-serif italic text-3xl text-ivory mt-1"></h3>
+        <p id="modalNote" class="text-xs sm:text-sm text-blush/80 mt-1.5 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-ivory text-midnight text-xs sm:text-sm font-medium shadow-2xl opacity-0 translate-y-4 transition-all duration-300"></div>
+
+  <script>
+    (function () {
+      if (window.lucide) window.lucide.createIcons();
+
+      // --- TOAST ---
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      // --- SCROLL REVEAL ---
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        revealEls.forEach((el) => obs.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // --- THREE.JS 3D BOUGAINVILLEA PETALS & GOLDEN FIREFLIES UNIVERSE ---
+      function initThreeBackground() {
+        if (!window.THREE) return;
+        const canvas = document.getElementById('bg3d');
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 22;
+
+        // Lighting
+        const ambient = new THREE.AmbientLight(0xffd6e7, 0.9);
+        scene.add(ambient);
+        const point1 = new THREE.PointLight(0xff3d9a, 1.8, 60);
+        point1.position.set(10, 12, 14);
+        scene.add(point1);
+        const point2 = new THREE.PointLight(0xf6d399, 1.5, 60);
+        point2.position.set(-12, -8, 12);
+        scene.add(point2);
+
+        // Custom papery bougainvillea petal geometry
+        const petalShape = new THREE.Shape();
+        petalShape.moveTo(0, -0.45);
+        petalShape.bezierCurveTo(0.42, -0.2, 0.38, 0.35, 0, 0.5);
+        petalShape.bezierCurveTo(-0.38, 0.35, -0.42, -0.2, 0, -0.45);
+        const petalGeo = new THREE.ShapeGeometry(petalShape, 8);
+
+        const petalColors = [0xe11d74, 0xff3d9a, 0xff8ec7, 0xc2185b, 0xf6d399];
+        const petals3d = [];
+
+        for (let i = 0; i < 85; i++) {
+          const mat = new THREE.MeshStandardMaterial({
+            color: petalColors[i % petalColors.length],
+            roughness: 0.45,
+            metalness: 0.1,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.68
+          });
+          const mesh = new THREE.Mesh(petalGeo, mat);
+          mesh.position.set(
+            (Math.random() - 0.5) * 42,
+            (Math.random() - 0.5) * 32,
+            (Math.random() - 0.5) * 18
+          );
+          const scale = 0.45 + Math.random() * 0.75;
+          mesh.scale.set(scale, scale, scale);
+          mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+          mesh.userData = {
+            vy: -0.012 - Math.random() * 0.018,
+            vx: (Math.random() - 0.5) * 0.01,
+            rx: (Math.random() - 0.5) * 0.015,
+            ry: (Math.random() - 0.5) * 0.02,
+            phase: Math.random() * Math.PI * 2
+          };
+          scene.add(mesh);
+          petals3d.push(mesh);
+        }
+
+        // Golden Stardust / Fireflies Particle Cloud
+        const starCount = 190;
+        const positions = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+          positions[i * 3] = (Math.random() - 0.5) * 46;
+          positions[i * 3 + 1] = (Math.random() - 0.5) * 36;
+          positions[i * 3 + 2] = (Math.random() - 0.5) * 22;
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const starMat = new THREE.PointsMaterial({
+          color: 0xf6d399,
+          size: 0.14,
+          transparent: true,
+          opacity: 0.72
+        });
+        const stars = new THREE.Points(starGeo, starMat);
+        scene.add(stars);
+
+        let targetX = 0;
+        let targetY = 0;
+        window.addEventListener('pointermove', (e) => {
+          targetX = ((e.clientX / window.innerWidth) - 0.5) * 2.2;
+          targetY = -((e.clientY / window.innerHeight) - 0.5) * 1.6;
+        });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        let clock = 0;
+        function renderLoop() {
+          clock += 0.012;
+          camera.position.x += (targetX - camera.position.x) * 0.03;
+          camera.position.y += (targetY - camera.position.y) * 0.03;
+          camera.lookAt(0, 0, 0);
+
+          for (let i = 0; i < petals3d.length; i++) {
+            const p = petals3d[i];
+            p.position.y += p.userData.vy;
+            p.position.x += p.userData.vx + Math.sin(clock + p.userData.phase) * 0.012;
+            p.rotation.x += p.userData.rx;
+            p.rotation.y += p.userData.ry;
+            if (p.position.y < -17) {
+              p.position.y = 17;
+              p.position.x = (Math.random() - 0.5) * 42;
+            }
+          }
+          stars.rotation.y = clock * 0.04;
+          renderer.render(scene, camera);
+          requestAnimationFrame(renderLoop);
+        }
+        renderLoop();
+      }
+      initThreeBackground();
+
+      function firePetalConfetti() {
+        if (typeof window.confetti === 'function') {
+          window.confetti({
+            particleCount: 65,
+            spread: 78,
+            origin: { y: 0.62 },
+            colors: ['#FF3D9A', '#E11D74', '#FFB3D9', '#F6D399', '#FFF9F5']
+          });
+        }
+      }
+
+      // --- LIVE COUNTDOWN TO 2 JAN 2027 (IST) ---
+      let previewBirthdayMode = false;
+      const targetBirthday = new Date('2027-01-02T00:00:00+05:30').getTime();
+
+      function updateCountdown() {
+        const grid = document.getElementById('countdownGrid');
+        const banner = document.getElementById('bdayBanner');
+        const label = document.getElementById('countdownLabel');
+        const diff = targetBirthday - Date.now();
+
+        if (previewBirthdayMode || diff <= 0) {
+          grid.classList.add('hidden');
+          banner.classList.remove('hidden');
+          label.textContent = 'Birthday Magic Mode';
+          return;
+        }
+        grid.classList.remove('hidden');
+        banner.classList.add('hidden');
+        label.textContent = 'Countdown to 2 Jan';
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      const toggleBdayModeBtn = document.getElementById('toggleBdayModeBtn');
+      toggleBdayModeBtn.addEventListener('click', () => {
+        previewBirthdayMode = !previewBirthdayMode;
+        toggleBdayModeBtn.textContent = previewBirthdayMode ? 'Show Countdown' : 'Preview Midnight ✨';
+        updateCountdown();
+        if (previewBirthdayMode) firePetalConfetti();
+      });
+
+      // --- 3D COVERFLOW GALLERY ---
+      const memories = [
+        {
+          id: 0,
+          src: './assets/photo3.jpg',
+          pos: 'center 25%',
+          tag: '01 · Pure Grace',
+          title: 'That Bindi & Warm Glow',
+          note: 'A tiny bindi, soft warm light, and that effortless apsara energy that makes everything pause for a second.'
+        },
+        {
+          id: 1,
+          src: './assets/photo2.jpg',
+          pos: 'center 52%',
+          tag: '02 · Kathak Magic',
+          title: 'Grace in Every Twirl',
+          note: 'Ghungroos, glowing stage lights, and those expressive kathak moves that make it impossible to look away.'
+        },
+        {
+          id: 2,
+          src: './assets/photo1.jpg',
+          pos: 'center 22%',
+          tag: '03 · Effortless Smile',
+          title: 'Just Being Kismish',
+          note: 'That soft, natural smile with a little pink flower, looking adorable without even trying.'
+        }
+      ];
+
+      let activeCf = 0;
+
+      function renderCoverflow() {
+        const stage = document.getElementById('coverflowStage');
+        stage.innerHTML = memories.map((m, idx) => {
+          let offset = idx - activeCf;
+          if (offset > 1) offset -= memories.length;
+          if (offset < -1) offset += memories.length;
+
+          const isCenter = offset === 0;
+          const translateX = offset * 52;
+          const translateZ = isCenter ? 0 : -180;
+          const rotateY = offset * -24;
+          const scale = isCenter ? 1 : 0.82;
+          const opacity = isCenter ? 1 : 0.45;
+          const blur = isCenter ? '0px' : '1.5px';
+          const zIndex = isCenter ? 20 : 10;
+          const shadow = isCenter
+            ? '0 28px 70px -15px rgba(255, 61, 154, 0.35), 0 0 0 1px rgba(246, 211, 153, 0.35)'
+            : '0 15px 35px -10px rgba(0, 0, 0, 0.6)';
+
+          return `
+            <div
+              data-cf-idx="${idx}"
+              class="cf-card"
+              style="
+                transform: translate(-50%, -50%) translateX(${translateX}%) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale});
+                opacity: ${opacity};
+                filter: blur(${blur});
+                z-index: ${zIndex};
+                box-shadow: ${shadow};
+              "
+            >
+              <img src="${m.src}" alt="${m.title}" class="w-full h-full object-cover" style="object-position: ${m.pos || 'center'};" />
+              <div class="absolute inset-0 bg-gradient-to-t from-midnight/75 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between">
+                <span class="font-hand text-2xl text-ivory drop-shadow">${m.title}</span>
+                ${isCenter ? '<span class="px-2.5 py-1 rounded-full bg-ivory/15 backdrop-blur-md text-[10px] uppercase tracking-widest text-champagne border border-white/15">Tap to zoom</span>' : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const cur = memories[activeCf];
+        document.getElementById('cfTag').textContent = cur.tag;
+        document.getElementById('cfTitle').textContent = cur.title;
+        document.getElementById('cfNote').textContent = cur.note;
+
+        const dotsEl = document.getElementById('cfDots');
+        dotsEl.innerHTML = memories.map((_, i) => `
+          <button type="button" data-dot="${i}" aria-label="Slide ${i + 1}" class="h-2 rounded-full transition-all ${i === activeCf ? 'w-7 bg-neonrose' : 'w-2 bg-petal/30 hover:bg-petal/60'}"></button>
+        `).join('');
+
+        stage.querySelectorAll('.cf-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const idx = Number(card.dataset.cfIdx);
+            if (idx === activeCf) {
+              openMemoryModal(memories[idx]);
+            } else {
+              activeCf = idx;
+              renderCoverflow();
+            }
+          });
+        });
+
+        dotsEl.querySelectorAll('[data-dot]').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            activeCf = Number(dot.dataset.dot);
+            renderCoverflow();
+          });
+        });
+      }
+
+      function openMemoryModal(item) {
+        document.getElementById('modalImg').src = item.src;
+        document.getElementById('modalImg').style.objectPosition = item.pos || 'center';
+        document.getElementById('modalImg').alt = item.title;
+        document.getElementById('modalTag').textContent = item.tag;
+        document.getElementById('modalTitle').textContent = item.title;
+        document.getElementById('modalNote').textContent = item.note;
+        document.getElementById('memoryModal').classList.remove('hidden');
+      }
+
+      document.getElementById('cfPrevBtn').addEventListener('click', () => {
+        activeCf = (activeCf - 1 + memories.length) % memories.length;
+        renderCoverflow();
+      });
+      document.getElementById('cfNextBtn').addEventListener('click', () => {
+        activeCf = (activeCf + 1) % memories.length;
+        renderCoverflow();
+      });
+
+      // Touch swipe on Coverflow
+      let touchStartX = 0;
+      const cfStage = document.getElementById('coverflowStage');
+      cfStage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      cfStage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 40) {
+          if (dx < 0) activeCf = (activeCf + 1) % memories.length;
+          else activeCf = (activeCf - 1 + memories.length) % memories.length;
+          renderCoverflow();
+        }
+      }, { passive: true });
+
+      const memoryModal = document.getElementById('memoryModal');
+      document.getElementById('closeModalBtn').addEventListener('click', () => memoryModal.classList.add('hidden'));
+      memoryModal.addEventListener('click', (e) => {
+        if (e.target === memoryModal) memoryModal.classList.add('hidden');
+      });
+
+      renderCoverflow();
+
+      // --- 6 HOLOGRAPHIC 3D BLOOM CARDS ---
+      const littleThings = [
+        { id: 1, label: 'Petal 01', title: 'Your Effortless Smile', text: 'The way you smile without even trying to look pretty, and somehow it still steals the whole moment.' },
+        { id: 2, label: 'Petal 02', title: 'That Little Bindi', text: 'The way you put a bindi on and instantly look like an absolute apsara.' },
+        { id: 3, label: 'Petal 03', title: 'Your Kathak & Expressions', text: 'Your kathak and those tiny expressive looks that make you feel so uniquely special.' },
+        { id: 4, label: 'Petal 04', title: 'Naturally Adorable', text: 'The way you are effortlessly cute even when you are doing absolutely nothing at all.' },
+        { id: 5, label: 'Petal 05', title: 'Your Little Habits', text: 'All those tiny habits and sweet little things you probably do not even realise are so adorable.' },
+        { id: 6, label: 'Petal 06', title: 'Ordinary Made Special', text: 'The way you make ordinary moments feel special just by being yourself.' }
+      ];
+
+      const openedBlooms = new Set();
+      const flowerEmblem = `
+        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 4C19.5 4 22 7.2 21.5 11.2C21.2 13.3 19.6 15.1 16 16C12.4 15.1 10.8 13.3 10.5 11.2C10 7.2 12.5 4 16 4Z" fill="#FF3D9A"/>
+          <path d="M27 19.5C25.2 22.5 21.2 23.2 18 20.8C16.3 19.5 15.7 17.5 16 16C18.5 13.8 21 13.5 23.2 14.4C26.8 15.8 28.8 16.5 27 19.5Z" fill="#E11D74"/>
+          <path d="M5 19.5C6.8 22.5 10.8 23.2 14 20.8C15.7 19.5 16.3 17.5 16 16C13.5 13.8 11 13.5 8.8 14.4C5.2 15.8 3.2 16.5 5 19.5Z" fill="#FFB3D9"/>
+          <circle cx="16" cy="15.8" r="2.2" fill="#F6D399"/>
+        </svg>
+      `;
+
+      function renderBlooms() {
+        const grid = document.getElementById('bloomGrid');
+        grid.innerHTML = littleThings.map((item) => `
+          <div class="bloom-card" data-bloom-id="${item.id}">
+            <button type="button" class="bloom-card-inner w-full text-left focus:outline-none cursor-pointer">
+              <div class="bloom-face glass-card hover:border-neonrose/50 p-6 flex flex-col items-center justify-center text-center transition">
+                <span class="w-14 h-14 rounded-full bg-bougainvillea/20 border border-neonrose/35 flex items-center justify-center mb-3.5">
+                  ${flowerEmblem}
+                </span>
+                <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne">${item.label}</span>
+                <p class="font-serif italic text-2xl text-ivory mt-1">Tap to bloom</p>
+              </div>
+              <div class="bloom-face bloom-back bg-gradient-to-br from-bougainvillea/30 via-velvet/95 to-midnight/95 border border-champagne/40 shadow-xl p-6 flex flex-col justify-center text-center">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne">${item.label}</span>
+                <h3 class="font-serif text-2xl font-semibold text-ivory mt-1.5">${item.title}</h3>
+                <p class="text-xs sm:text-sm text-blush/85 mt-2 leading-relaxed">${item.text}</p>
+              </div>
+            </button>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.bloom-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const id = Number(card.dataset.bloomId);
+            card.classList.toggle('is-open');
+            if (card.classList.contains('is-open')) openedBlooms.add(id);
+            document.getElementById('bloomCount').textContent = String(openedBlooms.size);
+            document.getElementById('bloomBar').style.width = ((openedBlooms.size / littleThings.length) * 100) + '%';
+            if (openedBlooms.size === littleThings.length) {
+              const banner = document.getElementById('allBloomsBanner');
+              if (banner.classList.contains('hidden')) {
+                banner.classList.remove('hidden');
+                firePetalConfetti();
+              }
+            }
+          });
+        });
+      }
+      renderBlooms();
+
+      // --- 3D WAX-SEALED LETTER (LOWER SECTION) ---
+      let envelopeIsOpen = false;
+      const envelopeScene = document.getElementById('envelopeScene');
+      const toggleEnvelopeBtn = document.getElementById('toggleEnvelopeBtn');
+      const openLetterCta = document.getElementById('openLetterCta');
+      const openLetterCtaText = document.getElementById('openLetterCtaText');
+      const closeLetterBtn = document.getElementById('closeLetterBtn');
+      const letterContent = document.getElementById('letterContent');
+
+      function setEnvelopeState(open) {
+        envelopeIsOpen = open;
+        toggleEnvelopeBtn.setAttribute('aria-expanded', String(open));
+        envelopeScene.classList.toggle('env-is-open', open);
+        if (open) {
+          letterContent.style.maxHeight = '2600px';
+          letterContent.classList.remove('opacity-0');
+          letterContent.classList.add('opacity-100');
+          openLetterCtaText.textContent = 'Close Letter';
+          firePetalConfetti();
+        } else {
+          letterContent.style.maxHeight = '0px';
+          letterContent.classList.add('opacity-0');
+          letterContent.classList.remove('opacity-100');
+          openLetterCtaText.textContent = 'Open Your Letter';
+        }
+      }
+      toggleEnvelopeBtn.addEventListener('click', () => setEnvelopeState(!envelopeIsOpen));
+      openLetterCta.addEventListener('click', () => setEnvelopeState(!envelopeIsOpen));
+      closeLetterBtn.addEventListener('click', () => setEnvelopeState(false));
+
+      // --- CANDLELIT CAKE & WISH SKY ---
+      let candlesBlown = false;
+      const flamesGroup = document.getElementById('flamesGroup');
+      const flameGlow = document.getElementById('flameGlow');
+      const smokeGroup = document.getElementById('smokeGroup');
+      const blowCandlesBtn = document.getElementById('blowCandlesBtn');
+      const blowBtnLabel = document.getElementById('blowBtnLabel');
+      const wishMessage = document.getElementById('wishMessage');
+      const cakeTapArea = document.getElementById('cakeTapArea');
+
+      function toggleCandles() {
+        candlesBlown = !candlesBlown;
+        if (candlesBlown) {
+          flamesGroup.classList.add('hidden');
+          flameGlow.classList.add('hidden');
+          smokeGroup.classList.remove('hidden');
+          blowBtnLabel.textContent = 'Relight Candles 🕯️';
+          wishMessage.classList.remove('hidden');
+          firePetalConfetti();
+          showToast('Happy Birthday, Kismish! ✨🌸');
+        } else {
+          flamesGroup.classList.remove('hidden');
+          flameGlow.classList.remove('hidden');
+          smokeGroup.classList.add('hidden');
+          blowBtnLabel.textContent = 'Blow Out the Candles';
+          wishMessage.classList.add('hidden');
+        }
+      }
+      blowCandlesBtn.addEventListener('click', toggleCandles);
+      cakeTapArea.addEventListener('click', toggleCandles);
+
+      const wishForm = document.getElementById('wishForm');
+      const wishInput = document.getElementById('wishInput');
+      const releasedWishList = document.getElementById('releasedWishList');
+      const savedWishes = [];
+      wishForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = wishInput.value.trim();
+        if (!raw) return;
+        const safe = raw.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        savedWishes.push(safe);
+        wishInput.value = '';
+        releasedWishList.innerHTML = savedWishes.map((w) => `
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-bougainvillea/20 border border-petal/30 text-xs text-ivory">
+            <span class="text-champagne">✨</span>
+            <span>${w}</span>
+          </span>
+        `).join('');
+        firePetalConfetti();
+        showToast('Your wish is glowing in the petals ✨');
+      });
+
+
+      // --- 9:16 GIFT-WRAPPED VIDEO UNWRAP & PLAY ---
+      const giftBoxFrame = document.getElementById('giftBoxFrame');
+      const videoCover = document.getElementById('videoCover');
+      const openVideoCoverBtn = document.getElementById('openVideoCoverBtn');
+      const closeVideoCoverBtn = document.getElementById('closeVideoCoverBtn');
+      const playVideoBtn = document.getElementById('playVideoBtn');
+      const videoStatusText = document.getElementById('videoStatusText');
+      const customVideoEl = document.getElementById('customVideoEl');
+
+      function setVideoCoverOpen(open) {
+        giftBoxFrame.classList.toggle('gift-unwrapped', open);
+        if (open) {
+          videoCover.classList.add('pointer-events-none');
+          closeVideoCoverBtn.classList.remove('hidden');
+          videoStatusText.textContent = 'Gift unwrapped! Tap Play Video to watch';
+          firePetalConfetti();
+        } else {
+          videoCover.classList.remove('pointer-events-none');
+          closeVideoCoverBtn.classList.add('hidden');
+          videoStatusText.textContent = 'Tap the golden bow to unwrap your 9:16 edit';
+          customVideoEl.pause();
+          playVideoBtn.classList.remove('hidden');
+        }
+      }
+
+      openVideoCoverBtn.addEventListener('click', () => setVideoCoverOpen(true));
+      videoCover.addEventListener('click', (e) => {
+        if (!e.target.closest('button')) setVideoCoverOpen(true);
+      });
+      closeVideoCoverBtn.addEventListener('click', () => setVideoCoverOpen(false));
+
+      playVideoBtn.addEventListener('click', () => {
+        if (typeof pauseSong === 'function') pauseSong();
+        playVideoBtn.classList.add('hidden');
+        customVideoEl.play().catch(() => {
+          playVideoBtn.classList.remove('hidden');
+        });
+      });
+
+      customVideoEl.addEventListener('play', () => {
+        if (typeof pauseSong === 'function') pauseSong();
+        playVideoBtn.classList.add('hidden');
+        videoStatusText.textContent = 'Playing your special edit ✨';
+      });
+      customVideoEl.addEventListener('ended', () => {
+        playVideoBtn.classList.remove('hidden');
+        videoStatusText.textContent = 'Tap Play Video to watch again';
+      });
+
+      // --- PERSONALIZED SONG STUDIO (O SHREYA) + LIVE SPECTRUM VISUALIZER ---
+      const customAudioEl = document.getElementById('customAudioEl');
+      const vizCanvas = document.getElementById('visualizerCanvas');
+      const vizCtx = vizCanvas.getContext('2d');
+
+      let isPlaying = false;
+      let audioCtx = null;
+      let analyser = null;
+      let mediaSource = null;
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const s = Math.floor(sec);
+        return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+      }
+
+      function ensureAudioGraph() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        try {
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 64;
+          }
+          if (!mediaSource) {
+            mediaSource = audioCtx.createMediaElementSource(customAudioEl);
+            mediaSource.connect(analyser);
+            analyser.connect(audioCtx.destination);
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (err) {
+          // Fallback cleanly to direct audio playback
+        }
+      }
+
+      function updateSongUI() {
+        const vinyl = document.getElementById('vinylDisc');
+        const tonearm = document.getElementById('tonearm');
+        const dot = document.getElementById('songStatusDot');
+        const icon = document.getElementById('playPauseIcon');
+
+        if (isPlaying) {
+          vinyl.classList.add('vinyl-spinning');
+          tonearm.classList.add('is-playing');
+          dot.className = 'w-2 h-2 rounded-full bg-neonrose animate-ping';
+          icon.setAttribute('data-lucide', 'pause');
+          icon.classList.remove('ml-0.5');
+        } else {
+          vinyl.classList.remove('vinyl-spinning');
+          tonearm.classList.remove('is-playing');
+          dot.className = 'w-2 h-2 rounded-full bg-petal/40';
+          icon.setAttribute('data-lucide', 'play');
+          icon.classList.add('ml-0.5');
+        }
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function startSong() {
+        if (customVideoEl && !customVideoEl.paused) customVideoEl.pause();
+        ensureAudioGraph();
+        customAudioEl.play().then(() => {
+          isPlaying = true;
+          updateSongUI();
+        }).catch(() => {
+          showToast('Tap play again to start O Shreya 🎵');
+        });
+      }
+
+      function pauseSong() {
+        isPlaying = false;
+        customAudioEl.pause();
+        updateSongUI();
+      }
+
+      document.getElementById('playPauseBtn').addEventListener('click', () => {
+        if (isPlaying) pauseSong();
+        else startSong();
+      });
+
+      document.getElementById('restartSongBtn').addEventListener('click', () => {
+        customAudioEl.currentTime = 0;
+        if (!isPlaying) startSong();
+      });
+
+      customAudioEl.addEventListener('loadedmetadata', () => {
+        if (isFinite(customAudioEl.duration)) {
+          document.getElementById('audioDuration').textContent = formatTime(customAudioEl.duration);
+        }
+      });
+
+      customAudioEl.addEventListener('timeupdate', () => {
+        const dur = customAudioEl.duration || 1;
+        document.getElementById('audioElapsed').textContent = formatTime(customAudioEl.currentTime);
+        document.getElementById('audioDuration').textContent = formatTime(dur);
+        document.getElementById('audioProgress').style.width = Math.min(100, (customAudioEl.currentTime / dur) * 100) + '%';
+      });
+
+      customAudioEl.addEventListener('ended', () => {
+        isPlaying = false;
+        updateSongUI();
+      });
+
+      document.getElementById('progressTrack').addEventListener('click', (e) => {
+        if (!customAudioEl.duration) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        customAudioEl.currentTime = ratio * customAudioEl.duration;
+      });
+
+      function drawVisualizer() {
+        const w = vizCanvas.width = vizCanvas.clientWidth || 280;
+        const h = vizCanvas.height = vizCanvas.clientHeight || 40;
+        vizCtx.clearRect(0, 0, w, h);
+
+        const bars = 28;
+        const gap = 4;
+        const barW = Math.max(3, (w - gap * (bars - 1)) / bars);
+        let data = null;
+        if (analyser && isPlaying) {
+          data = new Uint8Array(analyser.frequencyBinCount);
+          analyser.getByteFrequencyData(data);
+        }
+
+        const t = Date.now() * 0.004;
+        for (let i = 0; i < bars; i++) {
+          let level = 0.14;
+          if (isPlaying) {
+            const val = data ? data[i % data.length] / 255 : 0;
+            const wave = 0.22 + 0.32 * Math.abs(Math.sin(t + i * 0.45));
+            level = Math.max(0.16, Math.min(1, val * 1.25 + wave * 0.35));
+          }
+          const barH = Math.max(4, level * (h - 4));
+          const x = i * (barW + gap);
+          const y = (h - barH) / 2;
+
+          const grad = vizCtx.createLinearGradient(0, y, 0, y + barH);
+          grad.addColorStop(0, '#F6D399');
+          grad.addColorStop(0.55, '#FF3D9A');
+          grad.addColorStop(1, '#E11D74');
+
+          vizCtx.fillStyle = isPlaying ? grad : 'rgba(255, 179, 217, 0.28)';
+          vizCtx.beginPath();
+          vizCtx.roundRect(x, y, barW, barH, 3);
+          vizCtx.fill();
+        }
+        requestAnimationFrame(drawVisualizer);
+      }
+      drawVisualizer();
+      updateSongUI();
+    })();
+  </script>
+</body>
+</html>
